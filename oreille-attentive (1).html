@@ -1,0 +1,1856 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Oreille Attentive — Confession & Écoute Anonyme</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Nunito:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+:root {
+  --cream: #faf7f2;
+  --ivory: #f3ede3;
+  --parchment: #e8dfc9;
+  --green-deep: #1a3a2a;
+  --green-mid: #2d5a3d;
+  --green-soft: #4a7c5a;
+  --green-pale: #cfe3d3;
+  --green-mist: #eaf2ec;
+  --gold: #b8924a;
+  --gold-light: #d4a85a;
+  --gold-pale: #f5e8c8;
+  --rose: #c4737a;
+  --rose-pale: #f5e0e2;
+  --ink: #1a1a14;
+  --ink-mid: #3d3d2e;
+  --ink-soft: #6b6b54;
+  --ink-muted: #9a9a7e;
+  --ink-faint: #c8c8b0;
+  --shadow: rgba(26,58,42,0.10);
+  --shadow-md: rgba(26,58,42,0.16);
+}
+
+html { scroll-behavior: smooth; font-size: 16px; }
+
+body {
+  background: var(--cream);
+  color: var(--ink);
+  font-family: 'Nunito', sans-serif;
+  font-weight: 400;
+  min-height: 100vh;
+  overflow-x: hidden;
+}
+
+/* ── DECORATIVE BACKGROUND ── */
+body::before {
+  content: '';
+  position: fixed; inset: 0;
+  background:
+    radial-gradient(ellipse 80% 50% at 0% 0%, rgba(203,227,211,0.4) 0%, transparent 60%),
+    radial-gradient(ellipse 60% 40% at 100% 100%, rgba(212,168,90,0.08) 0%, transparent 60%);
+  pointer-events: none; z-index: 0;
+}
+
+/* ── TOPBAR ── */
+.topbar {
+  position: sticky; top: 0; z-index: 200;
+  background: rgba(250,247,242,0.92);
+  backdrop-filter: blur(12px);
+  border-bottom: 1px solid var(--parchment);
+  padding: 0 20px;
+}
+
+.topbar-inner {
+  max-width: 1000px; margin: 0 auto;
+  display: flex; align-items: center;
+  justify-content: space-between;
+  height: 60px;
+}
+
+.logo {
+  display: flex; align-items: center; gap: 10px;
+  cursor: pointer;
+}
+
+.logo-icon {
+  width: 32px; height: 32px;
+  background: var(--green-mid);
+  border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 15px;
+}
+
+.logo-text {
+  font-family: 'Playfair Display', serif;
+  font-size: 20px; font-weight: 600;
+  color: var(--green-deep);
+  letter-spacing: 0.01em;
+}
+
+.topbar-nav {
+  display: flex; align-items: center; gap: 4px;
+}
+
+.nav-btn {
+  padding: 7px 14px;
+  border-radius: 100px;
+  border: none; background: none;
+  font-family: 'Nunito', sans-serif;
+  font-size: 14px; font-weight: 500;
+  color: var(--ink-soft);
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.nav-btn:hover { background: var(--green-mist); color: var(--green-deep); }
+.nav-btn.active { background: var(--green-mid); color: white; }
+
+.nav-btn-primary {
+  padding: 8px 18px;
+  border-radius: 100px;
+  border: 1.5px solid var(--green-mid);
+  background: none;
+  font-family: 'Nunito', sans-serif;
+  font-size: 13px; font-weight: 600;
+  color: var(--green-mid);
+  cursor: pointer;
+  transition: all 0.2s;
+  margin-left: 8px;
+}
+
+.nav-btn-primary:hover { background: var(--green-mid); color: white; }
+
+/* ── PAGES ── */
+.page { display: none; position: relative; z-index: 1; }
+.page.active { display: block; }
+
+/* ── HOME PAGE ── */
+.hero {
+  max-width: 780px; margin: 0 auto;
+  padding: 70px 24px 48px;
+  text-align: center;
+}
+
+.hero-badge {
+  display: inline-flex; align-items: center; gap: 8px;
+  background: var(--gold-pale);
+  border: 1px solid rgba(184,146,74,0.3);
+  border-radius: 100px;
+  padding: 6px 16px;
+  font-size: 12px; font-weight: 600;
+  color: var(--gold);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  margin-bottom: 28px;
+}
+
+.hero h1 {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(38px, 6vw, 60px);
+  font-weight: 500;
+  color: var(--green-deep);
+  line-height: 1.2;
+  margin-bottom: 20px;
+}
+
+.hero h1 em {
+  font-style: italic;
+  color: var(--gold);
+}
+
+.hero-sub {
+  font-size: 17px; font-weight: 400;
+  color: var(--ink-soft);
+  line-height: 1.75;
+  max-width: 520px; margin: 0 auto 48px;
+}
+
+.hero-ctas {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 16px;
+  max-width: 720px; margin: 0 auto 64px;
+}
+
+.cta-card {
+  background: white;
+  border: 1px solid var(--parchment);
+  border-radius: 20px;
+  padding: 28px 24px;
+  cursor: pointer;
+  transition: all 0.3s;
+  text-align: left;
+  box-shadow: 0 2px 12px var(--shadow);
+}
+
+.cta-card:hover {
+  border-color: var(--green-soft);
+  box-shadow: 0 8px 32px var(--shadow-md);
+  transform: translateY(-3px);
+}
+
+.cta-icon {
+  font-size: 28px; margin-bottom: 14px; display: block;
+}
+
+.cta-card h3 {
+  font-family: 'Playfair Display', serif;
+  font-size: 19px; font-weight: 600;
+  color: var(--green-deep);
+  margin-bottom: 8px;
+}
+
+.cta-card p {
+  font-size: 13px; color: var(--ink-muted);
+  line-height: 1.6;
+}
+
+.cta-card .cta-arrow {
+  display: inline-flex; align-items: center; gap: 6px;
+  margin-top: 16px;
+  font-size: 13px; font-weight: 600;
+  color: var(--green-mid);
+}
+
+/* ── STATS HOME ── */
+.home-stats {
+  display: flex; justify-content: center; gap: 48px;
+  padding: 32px 24px;
+  border-top: 1px solid var(--parchment);
+  border-bottom: 1px solid var(--parchment);
+  margin-bottom: 56px;
+  background: var(--ivory);
+}
+
+.stat { text-align: center; }
+.stat-num {
+  font-family: 'Playfair Display', serif;
+  font-size: 32px; font-weight: 500;
+  color: var(--green-deep);
+  display: block;
+}
+.stat-label {
+  font-size: 12px; font-weight: 500;
+  color: var(--ink-muted);
+  text-transform: uppercase; letter-spacing: 0.08em;
+}
+
+/* ── VERSE BANNER ── */
+.verse-banner {
+  max-width: 640px; margin: 0 auto 64px;
+  padding: 36px 40px;
+  background: var(--green-deep);
+  border-radius: 20px;
+  text-align: center;
+  position: relative; overflow: hidden;
+}
+
+.verse-banner::before {
+  content: '\201C';
+  position: absolute; top: -10px; left: 20px;
+  font-family: 'Playfair Display', serif;
+  font-size: 120px; color: rgba(255,255,255,0.06);
+  line-height: 1;
+}
+
+.verse-text {
+  font-family: 'Playfair Display', serif;
+  font-style: italic;
+  font-size: 19px; color: var(--green-pale);
+  line-height: 1.7;
+  margin-bottom: 12px;
+  position: relative; z-index: 1;
+}
+
+.verse-ref {
+  font-size: 13px; color: rgba(207,227,211,0.6);
+  letter-spacing: 0.06em;
+}
+
+/* ── PAGE LAYOUT ── */
+.page-layout {
+  max-width: 1000px; margin: 0 auto;
+  padding: 32px 20px;
+  display: grid;
+  grid-template-columns: 1fr 300px;
+  gap: 28px;
+}
+
+@media (max-width: 720px) {
+  .page-layout { grid-template-columns: 1fr; }
+  .sidebar { display: none; }
+}
+
+/* ── PAGE HEADER ── */
+.page-header {
+  max-width: 1000px; margin: 0 auto;
+  padding: 28px 20px 0;
+  display: flex; align-items: center; justify-content: space-between;
+  gap: 16px; flex-wrap: wrap;
+}
+
+.page-header h2 {
+  font-family: 'Playfair Display', serif;
+  font-size: 26px; font-weight: 500;
+  color: var(--green-deep);
+}
+
+.post-new-btn {
+  display: flex; align-items: center; gap: 8px;
+  padding: 10px 20px;
+  background: var(--green-mid);
+  color: white;
+  border: none; border-radius: 100px;
+  font-family: 'Nunito', sans-serif;
+  font-size: 14px; font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s;
+  white-space: nowrap;
+}
+
+.post-new-btn:hover { background: var(--green-deep); }
+
+/* ── CATEGORY FILTER ── */
+.cat-filter {
+  max-width: 1000px; margin: 0 auto;
+  padding: 16px 20px;
+  display: flex; gap: 8px; flex-wrap: wrap;
+}
+
+.cat-pill {
+  padding: 6px 14px;
+  border-radius: 100px;
+  border: 1px solid var(--parchment);
+  background: white;
+  font-family: 'Nunito', sans-serif;
+  font-size: 13px; font-weight: 500;
+  color: var(--ink-soft);
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.cat-pill:hover { border-color: var(--green-soft); color: var(--green-mid); }
+.cat-pill.active { background: var(--green-mid); border-color: var(--green-mid); color: white; }
+
+/* ── FEED ── */
+.feed { display: flex; flex-direction: column; gap: 16px; }
+
+/* ── POST CARD ── */
+.post-card {
+  background: white;
+  border: 1px solid var(--parchment);
+  border-radius: 16px;
+  padding: 24px;
+  cursor: pointer;
+  transition: all 0.25s;
+  box-shadow: 0 1px 6px var(--shadow);
+}
+
+.post-card:hover {
+  border-color: var(--green-pale);
+  box-shadow: 0 6px 24px var(--shadow-md);
+  transform: translateY(-2px);
+}
+
+.post-card-top {
+  display: flex; align-items: center;
+  justify-content: space-between;
+  margin-bottom: 14px;
+}
+
+.post-meta {
+  display: flex; align-items: center; gap: 10px;
+}
+
+.avatar {
+  width: 36px; height: 36px;
+  border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 14px; font-weight: 600;
+  flex-shrink: 0;
+}
+
+.avatar.green { background: var(--green-mist); color: var(--green-deep); }
+.avatar.gold  { background: var(--gold-pale);  color: var(--gold); }
+.avatar.rose  { background: var(--rose-pale);  color: var(--rose); }
+
+.post-author {
+  font-size: 14px; font-weight: 600;
+  color: var(--ink-mid);
+}
+.post-time {
+  font-size: 12px; color: var(--ink-muted);
+  margin-top: 2px;
+}
+
+.cat-tag {
+  font-size: 11px; font-weight: 600;
+  letter-spacing: 0.08em; text-transform: uppercase;
+  padding: 4px 10px; border-radius: 100px;
+}
+
+.cat-tag.spirituel    { background: var(--gold-pale);   color: var(--gold); }
+.cat-tag.famille      { background: #e8f0fe;             color: #3b6bce; }
+.cat-tag.relations    { background: var(--rose-pale);    color: var(--rose); }
+.cat-tag.personnel    { background: var(--green-mist);   color: var(--green-mid); }
+.cat-tag.depression   { background: #f3e8ff;             color: #7c3aed; }
+.cat-tag.finances     { background: #fef3e2;             color: #d97706; }
+.cat-tag.priere       { background: var(--gold-pale);    color: var(--gold); }
+.cat-tag.autres       { background: var(--ivory);        color: var(--ink-soft); }
+
+.post-content {
+  font-size: 15px; line-height: 1.75;
+  color: var(--ink-mid);
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  margin-bottom: 16px;
+}
+
+.prayer-card .post-content {
+  font-family: 'Playfair Display', serif;
+  font-style: italic;
+  font-size: 16px;
+}
+
+.post-actions {
+  display: flex; align-items: center; gap: 6px;
+  padding-top: 14px;
+  border-top: 1px solid var(--ivory);
+}
+
+.action-btn {
+  display: flex; align-items: center; gap: 6px;
+  padding: 7px 14px;
+  border-radius: 100px;
+  border: 1px solid var(--parchment);
+  background: none;
+  font-family: 'Nunito', sans-serif;
+  font-size: 13px; font-weight: 500;
+  color: var(--ink-soft);
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.action-btn:hover { background: var(--ivory); }
+.action-btn.liked    { background: var(--rose-pale);   border-color: var(--rose);     color: var(--rose); }
+.action-btn.prayed   { background: var(--gold-pale);   border-color: rgba(184,146,74,0.4); color: var(--gold); }
+.action-btn.reported { background: var(--ivory);       color: var(--ink-muted);       border-color: var(--ink-faint); }
+
+.comment-count {
+  margin-left: auto;
+  font-size: 12px; color: var(--ink-muted);
+  display: flex; align-items: center; gap: 5px;
+}
+
+/* ── SIDEBAR ── */
+.sidebar { display: flex; flex-direction: column; gap: 20px; }
+
+.sidebar-card {
+  background: white;
+  border: 1px solid var(--parchment);
+  border-radius: 16px;
+  padding: 22px;
+  box-shadow: 0 1px 6px var(--shadow);
+}
+
+.sidebar-title {
+  font-family: 'Playfair Display', serif;
+  font-size: 16px; font-weight: 600;
+  color: var(--green-deep);
+  margin-bottom: 14px;
+  display: flex; align-items: center; gap: 8px;
+}
+
+.ai-quick {
+  font-size: 14px; color: var(--ink-soft);
+  line-height: 1.6;
+  margin-bottom: 14px;
+  font-style: italic;
+  font-family: 'Playfair Display', serif;
+}
+
+.ai-ask-btn {
+  width: 100%;
+  padding: 10px;
+  background: var(--green-mid);
+  color: white; border: none;
+  border-radius: 10px;
+  font-family: 'Nunito', sans-serif;
+  font-size: 13px; font-weight: 600;
+  cursor: pointer; transition: background 0.2s;
+}
+
+.ai-ask-btn:hover { background: var(--green-deep); }
+
+.verse-mini {
+  font-family: 'Playfair Display', serif;
+  font-style: italic;
+  font-size: 14px; color: var(--ink-soft);
+  line-height: 1.65;
+  margin-bottom: 8px;
+}
+
+.verse-mini-ref {
+  font-size: 12px; color: var(--ink-muted);
+  font-weight: 600; letter-spacing: 0.05em;
+}
+
+.guidelines-list {
+  list-style: none;
+  display: flex; flex-direction: column; gap: 8px;
+}
+
+.guidelines-list li {
+  display: flex; align-items: flex-start; gap: 8px;
+  font-size: 13px; color: var(--ink-soft);
+  line-height: 1.5;
+}
+
+.guidelines-list li span { font-size: 14px; flex-shrink: 0; margin-top: 1px; }
+
+/* ── MODAL OVERLAY ── */
+.modal-bg {
+  display: none;
+  position: fixed; inset: 0;
+  background: rgba(26,26,20,0.55);
+  z-index: 500;
+  backdrop-filter: blur(4px);
+  align-items: center; justify-content: center;
+  padding: 20px;
+}
+
+.modal-bg.open { display: flex; }
+
+.modal {
+  background: white;
+  border-radius: 24px;
+  max-width: 660px; width: 100%;
+  max-height: 88vh; overflow-y: auto;
+  box-shadow: 0 24px 80px rgba(26,58,42,0.25);
+  animation: slideUp 0.35s ease;
+  position: relative;
+}
+
+@keyframes slideUp {
+  from { opacity: 0; transform: translateY(20px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+.modal-header {
+  padding: 28px 32px 20px;
+  border-bottom: 1px solid var(--ivory);
+  display: flex; align-items: center; justify-content: space-between;
+}
+
+.modal-header h3 {
+  font-family: 'Playfair Display', serif;
+  font-size: 22px; font-weight: 500;
+  color: var(--green-deep);
+}
+
+.modal-close {
+  width: 32px; height: 32px;
+  border-radius: 50%; border: none;
+  background: var(--ivory);
+  font-size: 16px; color: var(--ink-soft);
+  cursor: pointer; transition: all 0.2s;
+  display: flex; align-items: center; justify-content: center;
+}
+
+.modal-close:hover { background: var(--parchment); }
+
+.modal-body { padding: 24px 32px 32px; }
+
+/* ── FORM ── */
+.form-group { margin-bottom: 20px; }
+
+.form-label {
+  display: block;
+  font-size: 13px; font-weight: 600;
+  color: var(--ink-mid);
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  margin-bottom: 8px;
+}
+
+.form-select, .form-textarea, .form-input {
+  width: 100%;
+  border: 1.5px solid var(--parchment);
+  border-radius: 12px;
+  padding: 12px 16px;
+  font-family: 'Nunito', sans-serif;
+  font-size: 15px;
+  color: var(--ink);
+  background: var(--cream);
+  outline: none;
+  transition: border-color 0.2s;
+}
+
+.form-select:focus, .form-textarea:focus, .form-input:focus {
+  border-color: var(--green-soft);
+  background: white;
+}
+
+.form-textarea {
+  min-height: 160px; resize: vertical;
+  line-height: 1.7;
+}
+
+.form-char {
+  text-align: right;
+  font-size: 12px; color: var(--ink-muted);
+  margin-top: 4px;
+}
+
+.pseudo-display {
+  display: flex; align-items: center; gap: 10px;
+  padding: 12px 16px;
+  background: var(--green-mist);
+  border-radius: 12px;
+  border: 1.5px solid var(--green-pale);
+}
+
+.pseudo-display .pseudo-name {
+  font-size: 15px; font-weight: 600; color: var(--green-deep);
+  flex: 1;
+}
+
+.pseudo-refresh {
+  background: none; border: none;
+  font-size: 18px; cursor: pointer;
+  color: var(--green-soft);
+  transition: transform 0.3s;
+}
+
+.pseudo-refresh:hover { transform: rotate(180deg); }
+
+.form-type-toggle {
+  display: grid; grid-template-columns: 1fr 1fr;
+  gap: 8px; margin-bottom: 20px;
+}
+
+.type-btn {
+  padding: 12px;
+  border: 1.5px solid var(--parchment);
+  border-radius: 12px;
+  background: none;
+  font-family: 'Nunito', sans-serif;
+  font-size: 14px; font-weight: 500;
+  color: var(--ink-soft);
+  cursor: pointer; transition: all 0.2s;
+  display: flex; align-items: center; justify-content: center; gap: 8px;
+}
+
+.type-btn.active {
+  background: var(--green-mist);
+  border-color: var(--green-soft);
+  color: var(--green-deep);
+  font-weight: 600;
+}
+
+.submit-primary {
+  width: 100%;
+  padding: 14px;
+  background: var(--green-mid);
+  color: white; border: none;
+  border-radius: 12px;
+  font-family: 'Nunito', sans-serif;
+  font-size: 16px; font-weight: 600;
+  cursor: pointer; transition: all 0.2s;
+}
+
+.submit-primary:hover { background: var(--green-deep); }
+.submit-primary:disabled { opacity: 0.5; cursor: not-allowed; }
+
+/* ── POST DETAIL MODAL ── */
+.detail-header {
+  padding: 28px 32px 20px;
+  border-bottom: 1px solid var(--ivory);
+  display: flex; align-items: center; gap: 14px;
+}
+
+.detail-meta { flex: 1; }
+.detail-author { font-size: 16px; font-weight: 600; color: var(--ink-mid); }
+.detail-time   { font-size: 13px; color: var(--ink-muted); }
+
+.detail-body { padding: 24px 32px; }
+
+.detail-content {
+  font-size: 16px; line-height: 1.85;
+  color: var(--ink-mid);
+  margin-bottom: 20px;
+  white-space: pre-wrap;
+}
+
+.detail-content.prayer-style {
+  font-family: 'Playfair Display', serif;
+  font-style: italic;
+  font-size: 18px;
+  color: var(--green-deep);
+}
+
+.detail-actions {
+  display: flex; gap: 8px; flex-wrap: wrap;
+  padding: 16px 0;
+  border-top: 1px solid var(--ivory);
+  border-bottom: 1px solid var(--ivory);
+  margin-bottom: 24px;
+}
+
+/* ── AI RESPONSE ── */
+.ai-response {
+  background: linear-gradient(135deg, var(--green-mist), var(--ivory));
+  border: 1px solid var(--green-pale);
+  border-radius: 16px;
+  padding: 22px;
+  margin-bottom: 24px;
+}
+
+.ai-response-header {
+  display: flex; align-items: center; gap: 10px;
+  margin-bottom: 14px;
+}
+
+.ai-avatar {
+  width: 32px; height: 32px;
+  background: var(--green-mid);
+  border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 15px;
+}
+
+.ai-label {
+  font-size: 13px; font-weight: 600;
+  color: var(--green-deep);
+}
+.ai-sub { font-size: 12px; color: var(--green-soft); }
+
+.ai-response-text {
+  font-family: 'Playfair Display', serif;
+  font-style: italic;
+  font-size: 16px; line-height: 1.8;
+  color: var(--ink-mid);
+  white-space: pre-wrap;
+  min-height: 40px;
+}
+
+.ai-verse {
+  margin-top: 14px;
+  padding: 12px 16px;
+  background: rgba(184,146,74,0.1);
+  border-left: 3px solid var(--gold);
+  border-radius: 0 8px 8px 0;
+  font-size: 14px; color: var(--gold);
+  font-family: 'Playfair Display', serif;
+  font-style: italic;
+  line-height: 1.6;
+}
+
+.typing-dots span {
+  display: inline-block;
+  width: 5px; height: 5px;
+  border-radius: 50%;
+  background: var(--green-soft);
+  margin: 0 2px;
+  animation: typingBounce 1.2s ease-in-out infinite;
+}
+.typing-dots span:nth-child(2) { animation-delay: 0.15s; }
+.typing-dots span:nth-child(3) { animation-delay: 0.3s; }
+
+@keyframes typingBounce {
+  0%,80%,100% { transform: translateY(0); opacity: 0.4; }
+  40%          { transform: translateY(-6px); opacity: 1; }
+}
+
+.typing-cursor {
+  display: inline-block;
+  width: 2px; height: 17px;
+  background: var(--green-soft);
+  margin-left: 2px;
+  vertical-align: middle;
+  animation: cursorBlink 0.9s infinite;
+}
+@keyframes cursorBlink {
+  0%,100% { opacity: 1; } 50% { opacity: 0; }
+}
+
+/* ── COMMENTS ── */
+.comments-section h4 {
+  font-family: 'Playfair Display', serif;
+  font-size: 17px; font-weight: 500;
+  color: var(--green-deep);
+  margin-bottom: 16px;
+}
+
+.comment-list { display: flex; flex-direction: column; gap: 12px; margin-bottom: 20px; }
+
+.comment {
+  display: flex; gap: 12px;
+}
+
+.comment-body {
+  flex: 1;
+  background: var(--ivory);
+  border-radius: 12px;
+  padding: 14px 16px;
+}
+
+.comment-author {
+  font-size: 13px; font-weight: 600;
+  color: var(--ink-mid); margin-bottom: 6px;
+}
+
+.comment-text {
+  font-size: 14px; color: var(--ink-soft);
+  line-height: 1.65;
+}
+
+.comment-prayer {
+  margin-top: 8px;
+  font-size: 13px; color: var(--gold);
+  font-style: italic;
+  font-family: 'Playfair Display', serif;
+}
+
+.comment-input-row {
+  display: flex; gap: 10px; align-items: flex-end;
+}
+
+.comment-textarea {
+  flex: 1;
+  border: 1.5px solid var(--parchment);
+  border-radius: 12px;
+  padding: 10px 14px;
+  font-family: 'Nunito', sans-serif;
+  font-size: 14px;
+  color: var(--ink);
+  background: var(--cream);
+  outline: none;
+  min-height: 48px; max-height: 120px;
+  resize: none;
+  line-height: 1.5;
+  transition: border-color 0.2s;
+}
+
+.comment-textarea:focus {
+  border-color: var(--green-soft);
+  background: white;
+}
+
+.comment-submit {
+  padding: 10px 18px;
+  background: var(--green-mid);
+  color: white; border: none; border-radius: 10px;
+  font-family: 'Nunito', sans-serif;
+  font-size: 14px; font-weight: 600;
+  cursor: pointer; transition: background 0.2s;
+  white-space: nowrap;
+}
+
+.comment-submit:hover { background: var(--green-deep); }
+
+/* ── AI ASSISTANT PAGE ── */
+.ai-page {
+  max-width: 700px; margin: 0 auto;
+  padding: 32px 20px 64px;
+}
+
+.ai-page-header {
+  text-align: center; margin-bottom: 40px;
+}
+
+.ai-page-header h2 {
+  font-family: 'Playfair Display', serif;
+  font-size: 30px; font-weight: 500;
+  color: var(--green-deep); margin-bottom: 10px;
+}
+
+.ai-page-header p {
+  font-size: 15px; color: var(--ink-soft);
+  line-height: 1.65;
+}
+
+.ai-chat {
+  background: white;
+  border: 1px solid var(--parchment);
+  border-radius: 20px;
+  overflow: hidden;
+  box-shadow: 0 4px 20px var(--shadow);
+}
+
+.ai-chat-messages {
+  min-height: 360px; max-height: 480px;
+  overflow-y: auto;
+  padding: 28px 24px;
+  display: flex; flex-direction: column; gap: 20px;
+}
+
+.chat-msg {
+  display: flex; gap: 12px;
+  animation: fadeIn 0.4s ease;
+}
+
+.chat-msg.user { flex-direction: row-reverse; }
+
+.chat-bubble {
+  max-width: 80%;
+  padding: 14px 18px;
+  border-radius: 18px;
+  font-size: 15px; line-height: 1.7;
+}
+
+.chat-msg.user .chat-bubble {
+  background: var(--green-mid);
+  color: white;
+  border-bottom-right-radius: 4px;
+}
+
+.chat-msg.ai .chat-bubble {
+  background: var(--ivory);
+  color: var(--ink-mid);
+  border-bottom-left-radius: 4px;
+  font-family: 'Playfair Display', serif;
+  font-style: italic;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(8px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+.ai-chat-input-area {
+  border-top: 1px solid var(--ivory);
+  padding: 16px 20px;
+  display: flex; gap: 10px; align-items: flex-end;
+}
+
+.ai-chat-input {
+  flex: 1;
+  border: 1.5px solid var(--parchment);
+  border-radius: 14px;
+  padding: 12px 16px;
+  font-family: 'Nunito', sans-serif;
+  font-size: 15px; color: var(--ink);
+  background: var(--cream);
+  outline: none;
+  resize: none;
+  min-height: 48px; max-height: 120px;
+  line-height: 1.5;
+  transition: border-color 0.2s;
+}
+
+.ai-chat-input:focus { border-color: var(--green-soft); background: white; }
+
+.ai-send-btn {
+  width: 46px; height: 46px;
+  border-radius: 14px;
+  background: var(--green-mid);
+  border: none; color: white;
+  font-size: 18px;
+  cursor: pointer; transition: background 0.2s;
+  display: flex; align-items: center; justify-content: center;
+  flex-shrink: 0;
+}
+
+.ai-send-btn:hover { background: var(--green-deep); }
+.ai-send-btn:disabled { opacity: 0.5; cursor: not-allowed; }
+
+.ai-prompts {
+  display: flex; gap: 8px; flex-wrap: wrap;
+  padding: 16px 20px; border-top: 1px solid var(--ivory);
+  background: var(--cream);
+}
+
+.prompt-pill {
+  padding: 6px 12px;
+  border-radius: 100px;
+  border: 1px solid var(--green-pale);
+  background: white;
+  font-size: 12px; font-weight: 500;
+  color: var(--green-mid);
+  cursor: pointer; transition: all 0.2s;
+}
+
+.prompt-pill:hover { background: var(--green-mist); }
+
+/* ── EMPTY STATE ── */
+.empty {
+  text-align: center; padding: 60px 20px;
+  color: var(--ink-muted);
+}
+
+.empty-icon { font-size: 40px; margin-bottom: 14px; }
+.empty h3 {
+  font-family: 'Playfair Display', serif;
+  font-size: 20px; font-weight: 500;
+  margin-bottom: 8px; color: var(--ink-soft);
+}
+.empty p { font-size: 14px; line-height: 1.6; }
+
+/* ── TOAST ── */
+.toast {
+  position: fixed; bottom: 28px; left: 50%; transform: translateX(-50%) translateY(20px);
+  background: var(--green-deep);
+  color: white;
+  padding: 12px 24px;
+  border-radius: 100px;
+  font-size: 14px; font-weight: 500;
+  z-index: 999;
+  opacity: 0; transition: all 0.3s;
+  white-space: nowrap;
+}
+
+.toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+
+/* ── SCROLLBAR ── */
+::-webkit-scrollbar { width: 5px; }
+::-webkit-scrollbar-track { background: var(--ivory); }
+::-webkit-scrollbar-thumb { background: var(--green-pale); border-radius: 3px; }
+
+/* ── PRAYER PAGE ── */
+.prayer-banner {
+  max-width: 1000px; margin: 0 auto;
+  padding: 0 20px 20px;
+}
+
+.prayer-info {
+  background: var(--gold-pale);
+  border: 1px solid rgba(184,146,74,0.2);
+  border-radius: 16px;
+  padding: 20px 24px;
+  display: flex; align-items: center; gap: 14px;
+}
+
+.prayer-info-icon { font-size: 24px; }
+
+.prayer-info-text h4 {
+  font-family: 'Playfair Display', serif;
+  font-size: 16px; font-weight: 500;
+  color: var(--gold); margin-bottom: 4px;
+}
+
+.prayer-info-text p {
+  font-size: 13px; color: rgba(184,146,74,0.8);
+  line-height: 1.5;
+}
+</style>
+</head>
+<body>
+
+<!-- TOPBAR -->
+<nav class="topbar">
+  <div class="topbar-inner">
+    <div class="logo" onclick="showPage('home')">
+      <div class="logo-icon">🌿</div>
+      <span class="logo-text">Oreille Attentive</span>
+    </div>
+    <div class="topbar-nav">
+      <button class="nav-btn active" data-page="home" onclick="showPage('home')">Accueil</button>
+      <button class="nav-btn" data-page="confessions" onclick="showPage('confessions')">Confessions</button>
+      <button class="nav-btn" data-page="prieres" onclick="showPage('prieres')">Prières</button>
+      <button class="nav-btn" data-page="ia" onclick="showPage('ia')">🙏 Écoute IA</button>
+      <button class="nav-btn-primary" onclick="openNewPost()">+ Confier</button>
+    </div>
+  </div>
+</nav>
+
+<!-- ══ PAGE HOME ══ -->
+<div class="page active" id="page-home">
+  <div class="hero">
+    <div class="hero-badge">🌿 Anonyme · Bienveillant · Sécurisé</div>
+    <h1>Un espace pour<br><em>poser votre fardeau</em></h1>
+    <p class="hero-sub">Confessez ce qui pèse, partagez vos prières, recevez du soutien. Ici, vous n'êtes qu'une âme parmi d'autres — jamais seul.</p>
+
+    <div class="hero-ctas">
+      <div class="cta-card" onclick="openNewPost('confession')">
+        <span class="cta-icon">📖</span>
+        <h3>Me confier</h3>
+        <p>Partagez ce qui vous pèse, anonymement, sans jugement.</p>
+        <div class="cta-arrow">Écrire ma confession →</div>
+      </div>
+      <div class="cta-card" onclick="showPage('confessions')">
+        <span class="cta-icon">👂</span>
+        <h3>Écouter les autres</h3>
+        <p>Lisez, encouragez et soutenez d'autres âmes dans leur chemin.</p>
+        <div class="cta-arrow">Voir les confessions →</div>
+      </div>
+      <div class="cta-card" onclick="openNewPost('priere')">
+        <span class="cta-icon">🙏</span>
+        <h3>Sujet de prière</h3>
+        <p>Déposez votre intention de prière pour que d'autres puissent intercéder.</p>
+        <div class="cta-arrow">Publier une prière →</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="home-stats">
+    <div class="stat"><span class="stat-num" id="stat-total">0</span><span class="stat-label">Publications</span></div>
+    <div class="stat"><span class="stat-num" id="stat-prayers-count">0</span><span class="stat-label">Prières offertes</span></div>
+    <div class="stat"><span class="stat-num" id="stat-hearts-count">0</span><span class="stat-label">Soutiens reçus</span></div>
+    <div class="stat"><span class="stat-num">100%</span><span class="stat-label">Anonyme</span></div>
+  </div>
+
+  <div style="max-width: 640px; margin: 0 auto; padding: 0 24px;">
+    <div class="verse-banner">
+      <p class="verse-text" id="daily-verse">"Venez à moi, vous tous qui êtes fatigués et chargés, et je vous donnerai du repos."</p>
+      <p class="verse-ref" id="daily-ref">— Matthieu 11:28</p>
+    </div>
+  </div>
+  <div style="height: 64px;"></div>
+</div>
+
+<!-- ══ PAGE CONFESSIONS ══ -->
+<div class="page" id="page-confessions">
+  <div class="page-header">
+    <h2>💬 Confessions</h2>
+    <button class="post-new-btn" onclick="openNewPost('confession')">+ Nouvelle confession</button>
+  </div>
+  <div class="cat-filter" id="conf-filter">
+    <button class="cat-pill active" data-cat="tous">Tous</button>
+    <button class="cat-pill" data-cat="personnel">Vie personnelle</button>
+    <button class="cat-pill" data-cat="famille">Famille</button>
+    <button class="cat-pill" data-cat="relations">Relations</button>
+    <button class="cat-pill" data-cat="spirituel">Spirituel</button>
+    <button class="cat-pill" data-cat="depression">Dépression / Stress</button>
+    <button class="cat-pill" data-cat="finances">Finances</button>
+    <button class="cat-pill" data-cat="autres">Autres</button>
+  </div>
+  <div class="page-layout">
+    <div>
+      <div class="feed" id="conf-feed">
+        <div class="empty"><div class="empty-icon">📖</div><h3>Aucune confession pour l'instant</h3><p>Soyez le premier à briser le silence.</p></div>
+      </div>
+    </div>
+    <div class="sidebar" id="sidebar-conf">
+      <div class="sidebar-card">
+        <div class="sidebar-title">🤖 Oreille Attentive IA</div>
+        <p class="ai-quick">Besoin d'un conseil sage ? L'IA vous répond avec bienveillance et vous propose des versets bibliques adaptés.</p>
+        <button class="ai-ask-btn" onclick="showPage('ia')">Parler à l'assistant →</button>
+      </div>
+      <div class="sidebar-card">
+        <div class="sidebar-title">📖 Verset du jour</div>
+        <p class="verse-mini" id="sidebar-verse">"Jette ton fardeau sur l'Éternel, et il te soutiendra."</p>
+        <p class="verse-mini-ref">— Psaume 55:22</p>
+      </div>
+      <div class="sidebar-card">
+        <div class="sidebar-title">📋 Règles de la communauté</div>
+        <ul class="guidelines-list">
+          <li><span>🤝</span>Respect et bienveillance</li>
+          <li><span>🔇</span>Pas d'insultes ni de violence</li>
+          <li><span>🛡️</span>Anonymat respecté</li>
+          <li><span>🚩</span>Signalez les abus</li>
+          <li><span>❤️</span>Encouragez, ne jugez pas</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ══ PAGE PRIÈRES ══ -->
+<div class="page" id="page-prieres">
+  <div class="page-header">
+    <h2>🙏 Sujets de Prière</h2>
+    <button class="post-new-btn" onclick="openNewPost('priere')">+ Nouvelle prière</button>
+  </div>
+  <div class="prayer-banner">
+    <div class="prayer-info">
+      <div class="prayer-info-icon">🕊️</div>
+      <div class="prayer-info-text">
+        <h4>Intercession communautaire</h4>
+        <p>Déposez vos intentions de prière. La communauté intercède anonymement pour vous.</p>
+      </div>
+    </div>
+  </div>
+  <div class="page-layout">
+    <div>
+      <div class="feed" id="prayer-feed">
+        <div class="empty"><div class="empty-icon">🙏</div><h3>Aucune prière pour l'instant</h3><p>Déposez votre première intention de prière.</p></div>
+      </div>
+    </div>
+    <div class="sidebar">
+      <div class="sidebar-card">
+        <div class="sidebar-title">💛 Comment prier ?</div>
+        <ul class="guidelines-list">
+          <li><span>🙏</span>Cliquez "Je prie pour toi" sur un sujet</li>
+          <li><span>💬</span>Laissez un message d'encouragement</li>
+          <li><span>❤️</span>Soutenez avec un like</li>
+          <li><span>🔒</span>Tout reste anonyme</li>
+        </ul>
+      </div>
+      <div class="sidebar-card">
+        <div class="sidebar-title">📖 Promesse</div>
+        <p class="verse-mini">"Si deux d'entre vous s'accordent sur la terre pour demander une chose quelconque, elle leur sera accordée par mon Père."</p>
+        <p class="verse-mini-ref">— Matthieu 18:19</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ══ PAGE IA ══ -->
+<div class="page" id="page-ia">
+  <div class="ai-page">
+    <div class="ai-page-header">
+      <h2>🌿 Oreille Attentive</h2>
+      <p>Un assistant spirituel bienveillant, disponible à tout moment. Il vous écoute, vous conseille et vous offre des paroles de l'Écriture.</p>
+    </div>
+    <div class="ai-chat">
+      <div class="ai-chat-messages" id="ai-messages">
+        <div class="chat-msg ai">
+          <div class="avatar green">🌿</div>
+          <div class="chat-bubble">Que la paix soit avec vous. Je suis ici pour vous écouter, vous accompagner et partager avec vous des paroles d'espérance. Qu'est-ce qui pèse sur votre cœur aujourd'hui ?</div>
+        </div>
+      </div>
+      <div class="ai-prompts">
+        <button class="prompt-pill" onclick="sendAIPrompt(this.textContent)">Je me sens seul(e)</button>
+        <button class="prompt-pill" onclick="sendAIPrompt(this.textContent)">J'ai peur de l'avenir</button>
+        <button class="prompt-pill" onclick="sendAIPrompt(this.textContent)">Je me sens coupable</button>
+        <button class="prompt-pill" onclick="sendAIPrompt(this.textContent)">Problèmes familiaux</button>
+        <button class="prompt-pill" onclick="sendAIPrompt(this.textContent)">Je perds la foi</button>
+        <button class="prompt-pill" onclick="sendAIPrompt(this.textContent)">Donne-moi un verset</button>
+      </div>
+      <div class="ai-chat-input-area">
+        <textarea class="ai-chat-input" id="ai-input" placeholder="Partagez ce qui est sur votre cœur..." rows="1"></textarea>
+        <button class="ai-send-btn" id="ai-send" onclick="sendAIMessage()">➤</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ══ MODAL: NEW POST ══ -->
+<div class="modal-bg" id="modal-new">
+  <div class="modal">
+    <div class="modal-header">
+      <h3 id="new-modal-title">Confier mon cœur</h3>
+      <button class="modal-close" onclick="closeModal('modal-new')">✕</button>
+    </div>
+    <div class="modal-body">
+      <div class="form-type-toggle">
+        <button class="type-btn active" id="type-confession" onclick="setType('confession')">📖 Confession</button>
+        <button class="type-btn" id="type-priere" onclick="setType('priere')">🙏 Sujet de prière</button>
+      </div>
+
+      <div class="form-group">
+        <label class="form-label">Votre pseudonyme</label>
+        <div class="pseudo-display">
+          <span class="pseudo-name" id="pseudo-display">Âme 4231</span>
+          <button class="pseudo-refresh" onclick="refreshPseudo()" title="Nouveau pseudonyme">↺</button>
+        </div>
+      </div>
+
+      <div class="form-group" id="cat-group">
+        <label class="form-label">Catégorie</label>
+        <select class="form-select" id="post-category">
+          <option value="personnel">Vie personnelle</option>
+          <option value="famille">Famille</option>
+          <option value="relations">Relations</option>
+          <option value="spirituel">Spirituel</option>
+          <option value="depression">Dépression / Stress</option>
+          <option value="finances">Finances</option>
+          <option value="autres">Autres</option>
+        </select>
+      </div>
+
+      <div class="form-group">
+        <label class="form-label" id="content-label">Votre confession</label>
+        <textarea class="form-textarea" id="post-content" placeholder="Écrivez librement. Aucun nom ne sera affiché. Soyez authentique..." maxlength="1500"></textarea>
+        <div class="form-char"><span id="post-char">0</span> / 1500</div>
+      </div>
+
+      <button class="submit-primary" id="post-submit" onclick="submitPost()">🌿 Publier anonymement</button>
+    </div>
+  </div>
+</div>
+
+<!-- ══ MODAL: POST DETAIL ══ -->
+<div class="modal-bg" id="modal-detail">
+  <div class="modal" style="max-width:720px;">
+    <div class="detail-header">
+      <div class="avatar green" id="detail-avatar">Â</div>
+      <div class="detail-meta">
+        <div class="detail-author" id="detail-author"></div>
+        <div class="detail-time" id="detail-time"></div>
+      </div>
+      <span class="cat-tag" id="detail-cat"></span>
+      <button class="modal-close" onclick="closeModal('modal-detail')">✕</button>
+    </div>
+    <div class="detail-body">
+      <div class="detail-content" id="detail-content"></div>
+
+      <div class="detail-actions" id="detail-actions"></div>
+
+      <div class="ai-response" id="ai-response-box">
+        <div class="ai-response-header">
+          <div class="ai-avatar">🌿</div>
+          <div>
+            <div class="ai-label">Oreille Attentive</div>
+            <div class="ai-sub">Réponse spirituelle</div>
+          </div>
+        </div>
+        <div class="ai-response-text" id="ai-response-text">
+          <div class="typing-dots"><span></span><span></span><span></span></div>
+        </div>
+        <div class="ai-verse" id="ai-verse-box" style="display:none;"></div>
+      </div>
+
+      <div class="comments-section">
+        <h4>💬 Réponses de la communauté (<span id="comment-count">0</span>)</h4>
+        <div class="comment-list" id="comment-list"></div>
+        <div class="comment-input-row">
+          <textarea class="comment-textarea" id="comment-input" placeholder="Encourager, prier, répondre..." rows="2"></textarea>
+          <button class="comment-submit" onclick="submitComment()">Envoyer</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- TOAST -->
+<div class="toast" id="toast"></div>
+
+<script>
+// ═══════════════════════════════════
+// DATA STORE
+// ═══════════════════════════════════
+const posts = [];
+let currentFilter = 'tous';
+let currentPostIndex = null;
+let currentType = 'confession';
+let currentPseudo = '';
+let aiChatHistory = [];
+let globalHearts = 0;
+let globalPrayers = 0;
+
+const VERSETS = [
+  { text: "Venez à moi, vous tous qui êtes fatigués et chargés, et je vous donnerai du repos.", ref: "Matthieu 11:28" },
+  { text: "Je puis tout par celui qui me fortifie.", ref: "Philippiens 4:13" },
+  { text: "Jette ton fardeau sur l'Éternel, et il te soutiendra.", ref: "Psaume 55:22" },
+  { text: "L'Éternel est proche de ceux qui ont le cœur brisé.", ref: "Psaume 34:18" },
+  { text: "Car je connais les projets que j'ai formés sur vous, projets de paix et non de malheur.", ref: "Jérémie 29:11" },
+  { text: "Ne vous inquiétez de rien ; mais en toutes choses faites connaître vos besoins à Dieu.", ref: "Philippiens 4:6" },
+  { text: "Dieu est notre refuge et notre force, un secours qui ne manque jamais dans la détresse.", ref: "Psaume 46:1" },
+];
+
+const PSEUDOS_ADJECTIVES = ['Silencieux','Brisé','Cherchant','Espérant','Priant','Marchant','Aspirant','Veillant','Humble'];
+const PSEUDOS_NOUNS = ['Cœur','Âme','Pèlerin','Enfant','Voyageur','Berger','Esprit','Témoin'];
+
+// ═══════════════════════════════════
+// PSEUDONYME
+// ═══════════════════════════════════
+function generatePseudo() {
+  const adj = PSEUDOS_ADJECTIVES[Math.floor(Math.random() * PSEUDOS_ADJECTIVES.length)];
+  const noun = PSEUDOS_NOUNS[Math.floor(Math.random() * PSEUDOS_NOUNS.length)];
+  const num = Math.floor(1000 + Math.random() * 9000);
+  return `${adj} ${noun} #${num}`;
+}
+
+function refreshPseudo() {
+  currentPseudo = generatePseudo();
+  document.getElementById('pseudo-display').textContent = currentPseudo;
+  const btn = document.querySelector('.pseudo-refresh');
+  btn.style.transform = 'rotate(180deg)';
+  setTimeout(() => { btn.style.transform = 'rotate(0deg)'; }, 300);
+}
+
+// ═══════════════════════════════════
+// NAVIGATION
+// ═══════════════════════════════════
+function showPage(id) {
+  document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+  document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('active'));
+  document.getElementById('page-' + id).classList.add('active');
+  const navBtn = document.querySelector(`.nav-btn[data-page="${id}"]`);
+  if (navBtn) navBtn.classList.add('active');
+  if (id === 'confessions') renderFeed('conf-feed', posts.filter(p => p.type === 'confession'), currentFilter);
+  if (id === 'prieres') renderFeed('prayer-feed', posts.filter(p => p.type === 'priere'), 'tous', true);
+  updateStats();
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+// ═══════════════════════════════════
+// MODAL
+// ═══════════════════════════════════
+function openModal(id) { document.getElementById(id).classList.add('open'); }
+function closeModal(id) { document.getElementById(id).classList.remove('open'); }
+
+document.querySelectorAll('.modal-bg').forEach(bg => {
+  bg.addEventListener('click', e => { if (e.target === bg) bg.classList.remove('open'); });
+});
+
+// ═══════════════════════════════════
+// NEW POST
+// ═══════════════════════════════════
+function openNewPost(type = 'confession') {
+  currentType = type;
+  currentPseudo = generatePseudo();
+  document.getElementById('pseudo-display').textContent = currentPseudo;
+  document.getElementById('post-content').value = '';
+  document.getElementById('post-char').textContent = '0';
+  setType(type);
+  openModal('modal-new');
+}
+
+function setType(t) {
+  currentType = t;
+  document.getElementById('type-confession').classList.toggle('active', t === 'confession');
+  document.getElementById('type-priere').classList.toggle('active', t === 'priere');
+  document.getElementById('cat-group').style.display = t === 'confession' ? 'block' : 'none';
+  document.getElementById('content-label').textContent = t === 'confession' ? 'Votre confession' : 'Votre intention de prière';
+  document.getElementById('post-content').placeholder = t === 'confession'
+    ? 'Écrivez librement. Aucun nom ne sera affiché. Soyez authentique...'
+    : 'Décrivez votre intention de prière. La communauté intercédera pour vous...';
+  document.getElementById('new-modal-title').textContent = t === 'confession' ? 'Confier mon cœur' : '🙏 Sujet de prière';
+}
+
+document.getElementById('post-content').addEventListener('input', function() {
+  document.getElementById('post-char').textContent = this.value.length;
+});
+
+async function submitPost() {
+  const content = document.getElementById('post-content').value.trim();
+  if (!content || content.length < 10) { showToast('Veuillez écrire au moins quelques mots.'); return; }
+
+  const btn = document.getElementById('post-submit');
+  btn.disabled = true; btn.textContent = 'Publication en cours...';
+
+  const category = document.getElementById('post-category').value;
+
+  const post = {
+    id: Date.now(),
+    type: currentType,
+    pseudo: currentPseudo,
+    content,
+    category: currentType === 'priere' ? 'priere' : category,
+    time: new Date(),
+    likes: 0,
+    prayers: 0,
+    comments: [],
+    liked: false,
+    prayed: false,
+    reported: false,
+    aiResponse: null,
+    aiVerse: null,
+  };
+
+  posts.unshift(post);
+  closeModal('modal-new');
+  btn.disabled = false;
+  btn.textContent = '🌿 Publier anonymement';
+  showToast('Publication partagée avec la communauté ✦');
+  updateStats();
+
+  if (currentType === 'confessions') showPage('confessions');
+  else if (currentType === 'priere') showPage('prieres');
+  else {
+    showPage(currentType === 'priere' ? 'prieres' : 'confessions');
+  }
+
+  openPostDetail(0);
+}
+
+// ═══════════════════════════════════
+// RENDER FEED
+// ═══════════════════════════════════
+function renderFeed(feedId, items, filter, isPrayer = false) {
+  const feed = document.getElementById(feedId);
+  let filtered = filter === 'tous' ? items : items.filter(p => p.category === filter);
+
+  if (!filtered.length) {
+    feed.innerHTML = `<div class="empty"><div class="empty-icon">${isPrayer ? '🙏' : '📖'}</div><h3>Aucune publication pour l'instant</h3><p>Soyez le premier à partager.</p></div>`;
+    return;
+  }
+
+  feed.innerHTML = filtered.map((p, i) => {
+    const realIndex = posts.indexOf(p);
+    const timeStr = formatTime(p.time);
+    const avatarColors = ['green','gold','rose'];
+    const avatarColor = avatarColors[realIndex % 3];
+    const preview = p.content.length > 220 ? p.content.slice(0, 220) + '…' : p.content;
+
+    return `
+      <div class="post-card ${isPrayer ? 'prayer-card' : ''}" onclick="openPostDetail(${realIndex})">
+        <div class="post-card-top">
+          <div class="post-meta">
+            <div class="avatar ${avatarColor}">${p.pseudo.charAt(0)}</div>
+            <div>
+              <div class="post-author">${escHtml(p.pseudo)}</div>
+              <div class="post-time">${timeStr}</div>
+            </div>
+          </div>
+          <span class="cat-tag ${p.category}">${catLabel(p.category)}</span>
+        </div>
+        <div class="post-content">${escHtml(preview)}</div>
+        <div class="post-actions">
+          <button class="action-btn ${p.liked ? 'liked' : ''}" onclick="toggleLike(event, ${realIndex})">❤️ ${p.likes}</button>
+          <button class="action-btn ${p.prayed ? 'prayed' : ''}" onclick="togglePray(event, ${realIndex})">🙏 ${p.prayers}</button>
+          <button class="action-btn" onclick="event.stopPropagation()">💬 ${p.comments.length}</button>
+          ${!p.reported ? `<button class="action-btn" onclick="reportPost(event, ${realIndex})">🚩</button>` : `<button class="action-btn reported">✓ Signalé</button>`}
+        </div>
+      </div>`;
+  }).join('');
+}
+
+// ═══════════════════════════════════
+// POST DETAIL
+// ═══════════════════════════════════
+async function openPostDetail(index) {
+  currentPostIndex = index;
+  const p = posts[index];
+  if (!p) return;
+
+  const avatarColors = ['green','gold','rose'];
+  document.getElementById('detail-avatar').textContent = p.pseudo.charAt(0);
+  document.getElementById('detail-avatar').className = `avatar ${avatarColors[index % 3]}`;
+  document.getElementById('detail-author').textContent = p.pseudo;
+  document.getElementById('detail-time').textContent = formatTime(p.time);
+  document.getElementById('detail-cat').textContent = catLabel(p.category);
+  document.getElementById('detail-cat').className = `cat-tag ${p.category}`;
+  document.getElementById('detail-content').textContent = p.content;
+  document.getElementById('detail-content').className = `detail-content ${p.type === 'priere' ? 'prayer-style' : ''}`;
+
+  renderDetailActions(p, index);
+  renderComments(p);
+  openModal('modal-detail');
+
+  const aiBox = document.getElementById('ai-response-text');
+  const aiVerse = document.getElementById('ai-verse-box');
+
+  if (p.aiResponse) {
+    aiBox.textContent = p.aiResponse;
+    if (p.aiVerse) { aiVerse.textContent = p.aiVerse; aiVerse.style.display = 'block'; }
+  } else {
+    aiBox.innerHTML = '<div class="typing-dots"><span></span><span></span><span></span></div>';
+    aiVerse.style.display = 'none';
+    await fetchAIResponse(p, index);
+  }
+}
+
+function renderDetailActions(p, index) {
+  document.getElementById('detail-actions').innerHTML = `
+    <button class="action-btn ${p.liked ? 'liked' : ''}" onclick="toggleLike(event, ${index}, true)">❤️ ${p.likes} Soutien</button>
+    <button class="action-btn ${p.prayed ? 'prayed' : ''}" onclick="togglePray(event, ${index}, true)">🙏 ${p.prayers} Prières</button>
+    ${!p.reported ? `<button class="action-btn" onclick="reportPost(event, ${index}, true)">🚩 Signaler</button>` : `<button class="action-btn reported">✓ Signalé</button>`}
+  `;
+}
+
+// ═══════════════════════════════════
+// AI RESPONSE (CONFESSION DETAIL)
+// ═══════════════════════════════════
+async function fetchAIResponse(post, index) {
+  const aiBox = document.getElementById('ai-response-text');
+  const aiVerse = document.getElementById('ai-verse-box');
+
+  const isPrayer = post.type === 'priere';
+  const systemPrompt = `Tu es "Oreille Attentive", un conseiller spirituel chrétien bienveillant et sage.
+Tu réponds à des ${isPrayer ? "intentions de prière" : "confessions anonymes"} avec :
+- Empathie profonde sans jugement
+- Sagesse spirituelle ancrée dans l'amour de Dieu
+- Un ton doux, chaleureux, comme un pasteur bienveillant
+- 80 à 120 mots de réponse principale
+- Puis propose 1 verset biblique court et pertinent sur une nouvelle ligne précédée de "VERSET:"
+- En français uniquement
+Ne donne pas de conseils médicaux. Pas de preamble comme "Cher(e)". Va droit au cœur.`;
+
+  try {
+    const resp = await fetch('https://api.anthropic.com/v1/messages', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        model: 'claude-sonnet-4-20250514',
+        max_tokens: 1000,
+        system: systemPrompt,
+        messages: [{ role: 'user', content: `Catégorie: ${catLabel(post.category)}\n\n${post.type === 'priere' ? 'Intention de prière' : 'Confession'}: ${post.content}` }]
+      })
+    });
+
+    const data = await resp.json();
+    const full = data.content?.[0]?.text || '';
+    const versetMatch = full.match(/VERSET:\s*(.+)/);
+    const mainText = full.replace(/VERSET:.+/, '').trim();
+    const verse = versetMatch ? versetMatch[1].trim() : null;
+
+    posts[index].aiResponse = mainText;
+    posts[index].aiVerse = verse;
+
+    aiBox.textContent = '';
+    let i = 0;
+    const cursor = document.createElement('span');
+    cursor.className = 'typing-cursor';
+
+    function type() {
+      if (i < mainText.length) {
+        aiBox.textContent = mainText.slice(0, i + 1);
+        aiBox.appendChild(cursor);
+        i++;
+        setTimeout(type, 18 + Math.random() * 15);
+      } else {
+        cursor.remove();
+        if (verse) { aiVerse.textContent = verse; aiVerse.style.display = 'block'; }
+      }
+    }
+    type();
+
+  } catch (e) {
+    const fallback = "Dieu vous entend même dans vos silences les plus profonds. Ce que vous portez est réel, et Sa grâce est plus grande encore. Vous n'êtes pas seul(e) dans ce chemin.";
+    aiBox.textContent = fallback;
+    posts[index].aiResponse = fallback;
+  }
+}
+
+// ═══════════════════════════════════
+// COMMENTS
+// ═══════════════════════════════════
+function renderComments(p) {
+  const list = document.getElementById('comment-list');
+  document.getElementById('comment-count').textContent = p.comments.length;
+  if (!p.comments.length) { list.innerHTML = '<div style="font-size:14px;color:var(--ink-muted);font-style:italic;padding:8px 0;">Soyez le premier à encourager cette âme...</div>'; return; }
+  const avatarColors = ['green','gold','rose'];
+  list.innerHTML = p.comments.map((c, i) => `
+    <div class="comment">
+      <div class="avatar ${avatarColors[i % 3]}" style="width:30px;height:30px;font-size:12px;">${c.pseudo.charAt(0)}</div>
+      <div class="comment-body">
+        <div class="comment-author">${escHtml(c.pseudo)}</div>
+        <div class="comment-text">${escHtml(c.text)}</div>
+        ${c.isPrayer ? `<div class="comment-prayer">🙏 Je prie pour toi</div>` : ''}
+      </div>
+    </div>`).join('');
+}
+
+function submitComment() {
+  const input = document.getElementById('comment-input');
+  const text = input.value.trim();
+  if (!text || currentPostIndex === null) return;
+
+  const isPrayer = text.toLowerCase().includes('prie') || text.toLowerCase().includes('prayer') || text.startsWith('🙏');
+  const pseudo = generatePseudo();
+
+  posts[currentPostIndex].comments.push({ pseudo, text, isPrayer });
+  input.value = '';
+  renderComments(posts[currentPostIndex]);
+  showToast('Réponse envoyée ✦');
+
+  const pageId = posts[currentPostIndex].type === 'priere' ? 'prieres' : 'confessions';
+  const feedId = posts[currentPostIndex].type === 'priere' ? 'prayer-feed' : 'conf-feed';
+  const items = posts.filter(p => p.type === posts[currentPostIndex].type);
+  renderFeed(feedId, items, currentFilter, posts[currentPostIndex].type === 'priere');
+}
+
+// ═══════════════════════════════════
+// REACTIONS
+// ═══════════════════════════════════
+function toggleLike(e, index, inDetail = false) {
+  e.stopPropagation();
+  const p = posts[index];
+  p.liked = !p.liked;
+  p.likes += p.liked ? 1 : -1;
+  globalHearts += p.liked ? 1 : -1;
+  updateStats();
+  if (inDetail) renderDetailActions(p, index);
+  refreshCurrentFeed();
+}
+
+function togglePray(e, index, inDetail = false) {
+  e.stopPropagation();
+  const p = posts[index];
+  p.prayed = !p.prayed;
+  p.prayers += p.prayed ? 1 : -1;
+  globalPrayers += p.prayed ? 1 : -1;
+  updateStats();
+  showToast(p.prayed ? '🙏 Prière offerte' : 'Prière retirée');
+  if (inDetail) renderDetailActions(p, index);
+  refreshCurrentFeed();
+}
+
+function reportPost(e, index, inDetail = false) {
+  e.stopPropagation();
+  if (posts[index].reported) return;
+  posts[index].reported = true;
+  showToast('🚩 Contenu signalé. Merci pour votre vigilance.');
+  if (inDetail) renderDetailActions(posts[index], index);
+  refreshCurrentFeed();
+}
+
+function refreshCurrentFeed() {
+  const activePage = document.querySelector('.page.active');
+  if (!activePage) return;
+  if (activePage.id === 'page-confessions') renderFeed('conf-feed', posts.filter(p => p.type === 'confession'), currentFilter);
+  if (activePage.id === 'page-prieres') renderFeed('prayer-feed', posts.filter(p => p.type === 'priere'), 'tous', true);
+}
+
+// ═══════════════════════════════════
+// CATEGORY FILTER
+// ═══════════════════════════════════
+document.getElementById('conf-filter').addEventListener('click', e => {
+  const pill = e.target.closest('.cat-pill');
+  if (!pill) return;
+  document.querySelectorAll('#conf-filter .cat-pill').forEach(p => p.classList.remove('active'));
+  pill.classList.add('active');
+  currentFilter = pill.dataset.cat;
+  renderFeed('conf-feed', posts.filter(p => p.type === 'confession'), currentFilter);
+});
+
+// ═══════════════════════════════════
+// AI CHAT (ASSISTANT PAGE)
+// ═══════════════════════════════════
+async function sendAIMessage() {
+  const input = document.getElementById('ai-input');
+  const text = input.value.trim();
+  if (!text) return;
+
+  input.value = '';
+  addChatMsg('user', text);
+  aiChatHistory.push({ role: 'user', content: text });
+
+  const btn = document.getElementById('ai-send');
+  btn.disabled = true;
+
+  const loadingDiv = document.createElement('div');
+  loadingDiv.className = 'chat-msg ai';
+  loadingDiv.innerHTML = `<div class="avatar green">🌿</div><div class="chat-bubble"><div class="typing-dots"><span></span><span></span><span></span></div></div>`;
+  document.getElementById('ai-messages').appendChild(loadingDiv);
+  scrollChat();
+
+  try {
+    const resp = await fetch('https://api.anthropic.com/v1/messages', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        model: 'claude-sonnet-4-20250514',
+        max_tokens: 1000,
+        system: `Tu es "Oreille Attentive", un conseiller spirituel chrétien bienveillant, doux et sage. Tu es disponible pour écouter, consoler, encourager et orienter spirituellement. Tu réponds en français avec empathie. Quand c'est pertinent, tu cites des versets bibliques. Tu ne juges jamais. Tu rappelles l'amour de Dieu. Tes réponses font entre 60 et 150 mots.`,
+        messages: aiChatHistory
+      })
+    });
+
+    const data = await resp.json();
+    const reply = data.content?.[0]?.text || "Je vous entends et je suis là pour vous. Dieu vous aime, quel que soit votre état.";
+    aiChatHistory.push({ role: 'assistant', content: reply });
+    loadingDiv.remove();
+    addChatMsg('ai', reply);
+
+  } catch (e) {
+    loadingDiv.remove();
+    addChatMsg('ai', "Une erreur s'est produite. Mais sachez que vous n'êtes pas seul(e). Réessayez dans un moment.");
+  }
+
+  btn.disabled = false;
+}
+
+function addChatMsg(role, text) {
+  const msgs = document.getElementById('ai-messages');
+  const div = document.createElement('div');
+  div.className = `chat-msg ${role}`;
+  div.innerHTML = role === 'ai'
+    ? `<div class="avatar green">🌿</div><div class="chat-bubble">${escHtml(text)}</div>`
+    : `<div class="chat-bubble">${escHtml(text)}</div>`;
+  msgs.appendChild(div);
+  scrollChat();
+}
+
+function scrollChat() {
+  const msgs = document.getElementById('ai-messages');
+  msgs.scrollTop = msgs.scrollHeight;
+}
+
+function sendAIPrompt(text) {
+  document.getElementById('ai-input').value = text;
+  sendAIMessage();
+}
+
+document.getElementById('ai-input').addEventListener('keydown', e => {
+  if (e.key === 'Enter' && !e.shiftKey) { e.preventDefault(); sendAIMessage(); }
+});
+
+// ═══════════════════════════════════
+// STATS
+// ═══════════════════════════════════
+function updateStats() {
+  document.getElementById('stat-total').textContent = posts.length;
+  const totalPrayers = posts.reduce((s, p) => s + p.prayers, 0);
+  const totalHearts = posts.reduce((s, p) => s + p.likes, 0);
+  document.getElementById('stat-prayers-count').textContent = totalPrayers;
+  document.getElementById('stat-hearts-count').textContent = totalHearts;
+}
+
+// ═══════════════════════════════════
+// HELPERS
+// ═══════════════════════════════════
+function catLabel(cat) {
+  const m = { personnel:'Vie personnelle', famille:'Famille', relations:'Relations', spirituel:'Spirituel', depression:'Dépression/Stress', finances:'Finances', priere:'Prière', autres:'Autres' };
+  return m[cat] || cat;
+}
+
+function formatTime(d) {
+  const diff = Math.floor((Date.now() - d) / 1000);
+  if (diff < 60) return "À l'instant";
+  if (diff < 3600) return `Il y a ${Math.floor(diff/60)} min`;
+  if (diff < 86400) return `Il y a ${Math.floor(diff/3600)}h`;
+  return `Il y a ${Math.floor(diff/86400)}j`;
+}
+
+function escHtml(t) {
+  return String(t).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/\n/g,'<br>');
+}
+
+function showToast(msg, duration = 2800) {
+  const toast = document.getElementById('toast');
+  toast.textContent = msg;
+  toast.classList.add('show');
+  setTimeout(() => toast.classList.remove('show'), duration);
+}
+
+// ═══════════════════════════════════
+// DAILY VERSE ROTATION
+// ═══════════════════════════════════
+function setDailyVerse() {
+  const v = VERSETS[Math.floor(Math.random() * VERSETS.length)];
+  const el = document.getElementById('daily-verse');
+  const ref = document.getElementById('daily-ref');
+  if (el) el.textContent = `"${v.text}"`;
+  if (ref) ref.textContent = `— ${v.ref}`;
+  const sv = document.getElementById('sidebar-verse');
+  const sv2 = VERSETS[(VERSETS.indexOf(v) + 1) % VERSETS.length];
+  if (sv) sv.textContent = `"${sv2.text}"`;
+}
+
+// ═══════════════════════════════════
+// SEED DATA
+// ═══════════════════════════════════
+function seedData() {
+  const samples = [
+    { type:'confession', pseudo:'Marchant Cœur #7823', content:"Je me sens perdu depuis quelques mois. J'ai l'impression que Dieu s'est éloigné de moi, que mes prières ne montent plus. Pourtant je continue de me lever chaque matin et d'essayer. Est-ce que quelqu'un a vécu ça?", category:'spirituel', likes:12, prayers:8 },
+    { type:'confession', pseudo:'Humble Âme #3341', content:"J'ai blessé quelqu'un que j'aime profondément à cause de mes mots. Je n'arrive pas à me pardonner. Cette culpabilité me ronge chaque nuit.", category:'relations', likes:18, prayers:14 },
+    { type:'priere', pseudo:'Espérant Pèlerin #5512', content:"Je demande vos prières pour ma mère hospitalisée. Les médecins sont incertains. J'ai besoin de savoir que des gens intercèdent pour elle.", category:'priere', likes:24, prayers:31 },
+    { type:'confession', pseudo:'Cherchant Voyageur #9901', content:"Je traverse une grande difficulté financière. J'ai honte d'en parler autour de moi. Je ne sais plus comment payer les factures. Mais je fais confiance malgré tout.", category:'finances', likes:9, prayers:17 },
+    { type:'priere', pseudo:'Silencieux Esprit #1248', content:"Priez pour ma famille qui est divisée depuis des années. Je crois encore à la réconciliation. Que Dieu soit au milieu de nous.", category:'priere', likes:15, prayers:22 },
+  ];
+
+  samples.forEach((s, i) => {
+    const d = new Date(Date.now() - (i + 1) * 3600000 * 2);
+    posts.push({
+      id: Date.now() - i * 10000,
+      type: s.type, pseudo: s.pseudo, content: s.content,
+      category: s.category, time: d,
+      likes: s.likes, prayers: s.prayers, comments: [],
+      liked: false, prayed: false, reported: false,
+      aiResponse: null, aiVerse: null,
+    });
+  });
+
+  posts[0].comments = [
+    { pseudo:'Priant Berger #4432', text:"Je t'entends. La nuit de la foi est réelle. Continue de marcher même sans voir. La lumière revient.", isPrayer: false },
+    { pseudo:'Humble Témoin #6621', text:"Je prie pour toi en ce moment même. Tu n'es pas seul.", isPrayer: true },
+  ];
+}
+
+// ═══════════════════════════════════
+// INIT
+// ═══════════════════════════════════
+seedData();
+setDailyVerse();
+updateStats();
+</script>
+</body>
+</html>
